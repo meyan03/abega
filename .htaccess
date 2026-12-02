@@ -45,6 +45,6 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # Ne pas servir les fichiers du dépôt
-<FilesMatch "^(README\.md|\.git.*|\.ovhconfig)$">
+<FilesMatch "^(README\.md|changer-domaine\.sh|\.git.*|\.ovhconfig)$">
   Require all denied
 </FilesMatch>

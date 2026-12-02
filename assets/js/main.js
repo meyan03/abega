@@ -28,10 +28,6 @@
   // Année automatique
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // Bandeau d'aperçu (éléments « À valider ») — à retirer en production
-  var bar = document.querySelector('.preview-bar button');
-  if (bar) bar.addEventListener('click', function () { document.body.classList.toggle('no-preview'); });
-
   // Formulaire de contact : validation côté client puis envoi à contact/envoi.php (PHP, hébergement OVH)
   var form = document.getElementById('contact-form');
   if (form) {

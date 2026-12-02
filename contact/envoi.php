@@ -3,11 +3,23 @@
  * Cabinet ABEGA — traitement du formulaire de contact.
  * Fonctionne sur l'hébergement mutualisé OVHcloud (fonction mail() native).
  *
- * À configurer : DESTINATAIRE (adresse qui reçoit les demandes) et EXPEDITEUR
- * (doit être une adresse du domaine hébergé chez OVH, sinon l'envoi peut être refusé).
+ * RÉGLAGES — seuls ces deux paramètres sont à adapter :
+ *  - DESTINATAIRE : adresse qui reçoit les demandes du formulaire.
+ *  - DOMAINE      : domaine du site chez OVH (ex. 'avocat-abega.fr', sans « www »).
+ *                   Laissé vide, il est déduit automatiquement de l'adresse du site
+ *                   (www.exemple.fr -> exemple.fr). L'expéditeur des e-mails sera
+ *                   no-reply@DOMAINE : il doit appartenir au domaine hébergé chez OVH,
+ *                   sinon les e-mails risquent d'être refusés.
  */
-const DESTINATAIRE = 'pa@abega.fr';
-const EXPEDITEUR   = 'no-reply@avocat-abega.fr';
+const DESTINATAIRE = 'prosper.abega@wanadoo.fr';
+const DOMAINE      = '';
+
+function domaine_site(): string {
+    $d = DOMAINE !== '' ? DOMAINE : strtolower((string)($_SERVER['SERVER_NAME'] ?? ''));
+    $d = preg_replace('/^www\./', '', $d);
+    return preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/', $d) ? $d : 'localhost.localdomain';
+}
+define('EXPEDITEUR', 'no-reply@' . domaine_site());
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');
@@ -25,12 +37,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 // Anti-spam : champ invisible rempli = robot. On répond « OK » sans rien envoyer.
 if (!empty($_POST['site_web'])) {
     reponse(true);
-}
-
-// Limite simple : un envoi toutes les 30 secondes par session.
-session_start();
-if (isset($_SESSION['dernier_envoi']) && time() - $_SESSION['dernier_envoi'] < 30) {
-    reponse(false, 'Merci de patienter quelques secondes avant un nouvel envoi.', 429);
 }
 
 function champ(string $nom, int $max = 200): string {
@@ -84,7 +90,6 @@ $entetes = [
 $sujetEncode = '=?UTF-8?B?' . base64_encode($sujet) . '?=';
 
 if (@mail(DESTINATAIRE, $sujetEncode, $corps, $entetes, '-f' . EXPEDITEUR)) {
-    $_SESSION['dernier_envoi'] = time();
     reponse(true);
 }
 reponse(false, 'Le message n’a pas pu être transmis. Merci de contacter le Cabinet par téléphone ou par e-mail.', 500);
