@@ -40,7 +40,7 @@ Puis ouvrir http://localhost:8080
    (y compris les fichiers cachés `.htaccess` et `.ovhconfig` ; inutile d'envoyer `.git/` et `README.md`).
 4. Onglet **Multisite** : vérifiez que le domaine pointe vers le dossier `www`.
 5. Onglet **Informations générales** → *Certificat SSL* : activez **Let's Encrypt** (gratuit). Le `.htaccess` redirige ensuite automatiquement vers `https://`.
-6. **Formulaire de contact** : les demandes partent vers `prosper.abega@wanadoo.fr`. Faites un envoi test une fois le site en ligne
+6. **Formulaire de contact** : les demandes partent vers `pa@wanadoo.fr`. Faites un envoi test une fois le site en ligne
    (pensez à vérifier les spams la première fois).
 
 Déploiement en ligne de commande (alternative), par exemple avec `lftp` :

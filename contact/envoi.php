@@ -11,7 +11,7 @@
  *                   no-reply@DOMAINE : il doit appartenir au domaine hébergé chez OVH,
  *                   sinon les e-mails risquent d'être refusés.
  */
-const DESTINATAIRE = 'prosper.abega@wanadoo.fr';
+const DESTINATAIRE = 'pa@wanadoo.fr';
 const DOMAINE      = '';
 
 function domaine_site(): string {
