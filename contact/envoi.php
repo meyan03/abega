@@ -3,23 +3,15 @@
  * Cabinet ABEGA — traitement du formulaire de contact.
  * Fonctionne sur l'hébergement mutualisé OVHcloud (fonction mail() native).
  *
- * RÉGLAGES — seuls ces deux paramètres sont à adapter :
+ * RÉGLAGES :
  *  - DESTINATAIRE : adresse qui reçoit les demandes du formulaire.
- *  - DOMAINE      : domaine du site chez OVH (ex. 'avocat-abega.fr', sans « www »).
- *                   Laissé vide, il est déduit automatiquement de l'adresse du site
- *                   (www.exemple.fr -> exemple.fr). L'expéditeur des e-mails sera
- *                   no-reply@DOMAINE : il doit appartenir au domaine hébergé chez OVH,
- *                   sinon les e-mails risquent d'être refusés.
+ *  - EXPEDITEUR   : adresse qui envoie les e-mails. Elle doit appartenir au domaine
+ *                   hébergé chez OVH (cabinet-abega.fr) et exister dans l'espace client
+ *                   OVH (Web Cloud > E-mails), sinon les messages risquent d'être bloqués.
  */
 const DESTINATAIRE = 'pa@wanadoo.fr';
-const DOMAINE      = '';
+const EXPEDITEUR   = 'contact@cabinet-abega.fr';
 
-function domaine_site(): string {
-    $d = DOMAINE !== '' ? DOMAINE : strtolower((string)($_SERVER['SERVER_NAME'] ?? ''));
-    $d = preg_replace('/^www\./', '', $d);
-    return preg_match('/^[a-z0-9.-]+\.[a-z]{2,}$/', $d) ? $d : 'localhost.localdomain';
-}
-define('EXPEDITEUR', 'no-reply@' . domaine_site());
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Robots-Tag: noindex');

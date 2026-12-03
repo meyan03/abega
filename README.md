@@ -31,35 +31,80 @@ python3 -m http.server 8080    # sans PHP
 ```
 Puis ouvrir http://localhost:8080
 
-## Déploiement sur OVHcloud (hébergement mutualisé)
+## Mise en ligne sur OVHcloud — Hébergement Perso + domaine cabinet-abega.fr
 
-1. **Espace client OVH** → *Web Cloud* → *Hébergements* → votre hébergement → onglet **FTP – SSH** :
-   notez le serveur FTP (`ftp.clusterXXX.hosting.ovh.net`), l'identifiant et (ré)initialisez le mot de passe.
-2. Avec **FileZilla** (ou tout client FTP/SFTP), connectez-vous et ouvrez le dossier **`www/`**.
-3. Supprimez la page par défaut d'OVH si elle existe (`www/index.html`), puis **envoyez tout le contenu du dépôt dans `www/`**
-   (y compris les fichiers cachés `.htaccess` et `.ovhconfig` ; inutile d'envoyer `.git/` et `README.md`).
-4. Onglet **Multisite** : vérifiez que le domaine pointe vers le dossier `www`.
-5. Onglet **Informations générales** → *Certificat SSL* : activez **Let's Encrypt** (gratuit). Le `.htaccess` redirige ensuite automatiquement vers `https://`.
-6. **Formulaire de contact** : les demandes partent vers `pa@wanadoo.fr`. Faites un envoi test une fois le site en ligne
-   (pensez à vérifier les spams la première fois).
+Le site est déjà configuré pour **https://www.cabinet-abega.fr**. Le formulaire envoie les demandes à
+**pa@wanadoo.fr**, depuis l'adresse **contact@cabinet-abega.fr**.
 
-Déploiement en ligne de commande (alternative), par exemple avec `lftp` :
+### 1. Vérifier le domaine et l'hébergement
+
+Dans l'[espace client OVH](https://www.ovh.com/manager/) → **Web Cloud** :
+- **Noms de domaine → cabinet-abega.fr** : le domaine doit être *actif*. S'il a été commandé avec l'hébergement,
+  la zone DNS pointe déjà vers celui-ci (sinon : onglet *Zone DNS*, vérifiez les entrées `A` de `cabinet-abega.fr`
+  et `www.cabinet-abega.fr`). La propagation DNS peut prendre jusqu'à 24 h.
+- **Hébergements → votre hébergement → onglet Multisite** : `cabinet-abega.fr` **et** `www.cabinet-abega.fr`
+  doivent être présents, avec le dossier racine **`www`**. Ajoutez celui qui manque (bouton *Ajouter un domaine ou sous-domaine*).
+
+### 2. Envoyer les fichiers par FTP
+
+1. Onglet **FTP – SSH** de l'hébergement : notez le **serveur FTP** (`ftp.clusterXXX.hosting.ovh.net`), le
+   **login FTP**, et cliquez sur *Modifier le mot de passe* pour en définir un.
+2. Installez **FileZilla** (gratuit) → *Fichier › Gestionnaire de sites* → nouveau site :
+   protocole **FTP**, hôte = serveur FTP, port **21**, chiffrement *« Connexion FTP explicite sur TLS si disponible »*,
+   identifiant et mot de passe ci-dessus.
+3. Une fois connecté, ouvrez le dossier **`www/`** à droite (côté serveur) et supprimez la page d'attente OVH
+   (`index.html` et éventuel dossier par défaut).
+4. Dans FileZilla, activez l'affichage des fichiers cachés (*Serveur › Forcer l'affichage des fichiers cachés*), puis
+   glissez **tout le contenu du dépôt** dans `www/`, y compris **`.htaccess`** et **`.ovhconfig`**.
+   Inutile d'envoyer `.git/`, `README.md` et `changer-domaine.sh`.
+5. Ouvrez `http://cabinet-abega.fr` : le site doit s'afficher.
+
+Alternative en ligne de commande :
 ```bash
-lftp -u UTILISATEUR ftp.clusterXXX.hosting.ovh.net -e "mirror -R --exclude .git/ --exclude README.md ./ www/; quit"
+lftp -u LOGIN_FTP ftp.clusterXXX.hosting.ovh.net -e "mirror -R --exclude .git/ --exclude README.md --exclude changer-domaine.sh ./ www/; quit"
 ```
 
-## Nom de domaine
+### 3. Activer le HTTPS
 
-Le site utilise provisoirement **`avocat-abega.fr`** (domaine de la maquette). Quand le domaine définitif est connu :
+1. Onglet **Multisite** : pour chacune des lignes `cabinet-abega.fr` et `www.cabinet-abega.fr`, cliquez sur `…` →
+   *Modifier* et cochez **SSL**.
+2. Onglet **Informations générales** → *Certificat SSL* → **Commander un certificat** → **Let's Encrypt** (gratuit,
+   inclus dans l'offre Perso). Si le certificat existe déjà, cliquez sur *Régénérer* après avoir coché SSL dans le Multisite.
+3. Comptez quelques minutes à quelques heures. Ensuite, `https://www.cabinet-abega.fr` affiche le cadenas, et le
+   `.htaccess` redirige automatiquement `http://…` et `cabinet-abega.fr` vers **`https://www.cabinet-abega.fr`**.
 
-1. **Pages du site** (balises `canonical` et Open Graph, `sitemap.xml`, `robots.txt`, `.htaccess`) — un seul script :
-   ```bash
-   ./changer-domaine.sh mon-domaine.fr      # sans « www » ni « https:// »
-   ```
-   Sous Windows sans terminal bash : dans VS Code, « Rechercher et remplacer » dans tout le dossier `avocat-abega.fr` → `mon-domaine.fr`.
-2. **Formulaire de contact** (`contact/envoi.php`, en haut du fichier) : rien à faire. L'adresse d'expédition
-   `no-reply@<domaine>` est déduite automatiquement de l'adresse du site. Pour la forcer, renseignez `DOMAINE`
-   (ex. `const DOMAINE = 'mon-domaine.fr';`). L'adresse qui reçoit les demandes se règle dans `DESTINATAIRE`.
+> Si le site affiche une erreur de redirection avant que le certificat soit actif, attendez la fin de l'activation SSL.
+
+### 4. Créer l'adresse contact@cabinet-abega.fr (expéditeur du formulaire)
+
+Le formulaire envoie les e-mails **depuis** `contact@cabinet-abega.fr` **vers** `pa@wanadoo.fr`. L'adresse
+d'expédition doit exister sur le domaine, sinon les messages risquent d'être rejetés ou classés en spam.
+
+1. **Web Cloud → E-mails** → `cabinet-abega.fr` (l'offre e-mail est incluse avec l'Hébergement Perso ; si elle
+   n'apparaît pas, activez la solution **MX Plan** fournie avec l'hébergement).
+2. Onglet **Comptes e-mail** → **Créer une adresse e-mail** → `contact` @cabinet-abega.fr, avec un mot de passe.
+3. Recommandé : dans cette adresse, ajoutez une **redirection** vers `pa@wanadoo.fr` (onglet *Redirections*), pour que
+   les réponses éventuelles envoyées à `contact@cabinet-abega.fr` arrivent aussi dans la boîte du cabinet.
+
+Les adresses se règlent en haut de `contact/envoi.php` (`DESTINATAIRE` et `EXPEDITEUR`).
+
+### 5. Tester
+
+- Parcourir les pages, vérifier la page 404 (`https://www.cabinet-abega.fr/page-inexistante`).
+- Envoyer une demande depuis **Contact** : elle doit arriver sur `pa@wanadoo.fr` dans les minutes qui suivent
+  (vérifier le dossier *Courrier indésirable* la première fois ; le bouton « Répondre » répond directement au visiteur).
+- Déclarer le site dans [Google Search Console](https://search.google.com/search-console) et y soumettre
+  `https://www.cabinet-abega.fr/sitemap.xml`.
+
+### Mettre à jour le site plus tard
+
+Modifiez les fichiers, poussez sur GitHub, puis renvoyez par FTP **uniquement les fichiers modifiés** dans `www/`.
+
+## Changer de nom de domaine
+
+Si le domaine change un jour : `./changer-domaine.sh nouveau-domaine.fr` (sans « www » ni « https:// »). Le script met à
+jour les balises `canonical` / Open Graph, `sitemap.xml`, `robots.txt`, `.htaccess` et l'expéditeur de `contact/envoi.php`.
+Sous Windows sans bash : « Rechercher et remplacer » dans tout le dossier avec VS Code (`cabinet-abega.fr` → nouveau domaine).
 
 ## Confidentialité et cookies
 

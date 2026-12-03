@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Remplace le domaine du site (balises canonical / Open Graph, sitemap.xml, robots.txt, .htaccess).
+# Remplace le domaine du site (canonical / Open Graph, sitemap.xml, robots.txt, .htaccess, contact/envoi.php).
 # Usage : ./changer-domaine.sh nouveau-domaine.fr
 # (sans « www » ni « https:// » — le site est publié sur https://www.nouveau-domaine.fr)
 set -euo pipefail
-ANCIEN="avocat-abega.fr"
+ANCIEN="cabinet-abega.fr"
 NOUVEAU="${1:-}"
 if [[ ! "$NOUVEAU" =~ ^[a-z0-9.-]+\.[a-z]{2,}$ ]]; then
   echo "Usage : $0 nouveau-domaine.fr" >&2; exit 1
 fi
 cd "$(dirname "$0")"
-FICHIERS=$(grep -rl --include='*.html' --include='*.xml' --include='*.txt' --include='.htaccess' "$ANCIEN" . || true)
+FICHIERS=$(grep -rl --include='*.html' --include='*.xml' --include='*.txt' --include='.htaccess' --include='*.php' "$ANCIEN" . || true)
 [ -z "$FICHIERS" ] && { echo "Aucune occurrence de $ANCIEN trouvée (déjà remplacé ?)"; exit 0; }
-ANCIEN_RE="${ANCIEN//./\\.}"          # avocat-abega\.fr  (motif sed)
-ANCIEN_HT="${ANCIEN//./\\\\\\.}"      # avocat-abega\\\.fr (version échappée présente dans .htaccess)
+ANCIEN_RE="${ANCIEN//./\\.}"          # motif sed
+ANCIEN_HT="${ANCIEN//./\\\\\\.}"      # version échappée présente dans .htaccess
 NOUVEAU_HT="${NOUVEAU//./\\\\.}"      # nouveau\\.fr -> écrit nouveau\.fr
 for f in $FICHIERS; do
   sed -i.bak -e "s/${ANCIEN_HT}/${NOUVEAU_HT}/g" -e "s/${ANCIEN_RE}/${NOUVEAU}/g" "$f" && rm -f "$f.bak"

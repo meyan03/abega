@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /contact/envoi.php
 
-Sitemap: https://www.avocat-abega.fr/sitemap.xml
+Sitemap: https://www.cabinet-abega.fr/sitemap.xml
