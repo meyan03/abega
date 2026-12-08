@@ -11,7 +11,8 @@ cabinet/ parcours/ …       Une page par dossier (index.html)
 404.html                   Page d'erreur (branchée via .htaccess)
 contact/envoi.php          Envoi du formulaire de contact par e-mail (PHP mail())
 assets/css/style.css       Feuille de style unique
-assets/js/main.js          Menu mobile, en-tête, formulaire
+assets/js/main.js          Menu mobile, en-tête, formulaire, module de rendez-vous
+assets/js/rendez-vous.js   Adresse de la page de réservation Google Agenda (seul réglage)
 assets/css/fonts.css       Polices auto-hébergées (aucun appel à Google)
 assets/fonts/              Fichiers de polices (Inter, Libre Baskerville)
 assets/img/                Images et favicon
@@ -30,6 +31,48 @@ php -S localhost:8080          # avec le formulaire (l'envoi d'e-mail échouera 
 python3 -m http.server 8080    # sans PHP
 ```
 Puis ouvrir http://localhost:8080
+
+## Prise de rendez-vous en ligne (Google Agenda)
+
+Les visiteurs peuvent réserver un créneau dans l'agenda Google de Maître ABEGA, depuis la page Contact
+(section `#rendez-vous`) et les boutons « Prendre rendez-vous » de l'accueil et des pages intérieures.
+**Tant qu'aucune adresse n'est réglée, ces boutons sont masqués** et la page Contact invite à appeler le secrétariat.
+
+Le calendrier Google n'est chargé qu'après un clic du visiteur (« Afficher les créneaux ») : aucun cookie Google
+n'est déposé sans son accord, donc pas besoin de bandeau cookies. Les pages Cookies et Confidentialité en tiennent compte.
+
+### 1. Créer la page de réservation (à faire par Maître ABEGA, sur ordinateur)
+
+1. Ouvrir [Google Agenda](https://calendar.google.com) avec le compte Google qui porte son agenda.
+2. **Créer** (en haut à gauche) → **Agenda de rendez-vous** (*Appointment schedule*).
+3. Renseigner : titre (ex. « Rendez-vous au Cabinet ABEGA »), durée (ex. 45 min), disponibilités
+   (ex. lun.–ven. 9h–12h30 et 14h–18h30), puis dans les réglages : délai minimal avant réservation,
+   nombre maximal de rendez-vous par jour, temps de pause entre deux rendez-vous. Cliquer sur **Suivant**.
+4. Lieu : « En personne — 39 rue Paradis, 13001 Marseille », et/ou visioconférence Google Meet, et/ou téléphone.
+   Formulaire de réservation : garder nom et e-mail, ajouter le téléphone si souhaité. Cliquer sur **Enregistrer**.
+   Les créneaux déjà occupés dans son agenda ne seront pas proposés.
+
+### 2. Récupérer l'adresse
+
+Dans Google Agenda, à gauche sous **Pages de réservation**, survoler la page → **Options** (⋮) →
+**Options de partage** → **Intégration sur un site Web** → **Page de réservation intégrée** → **Copier le code**.
+Dans le code copié, prendre l'adresse entre les guillemets de `src="…"`
+(elle ressemble à `https://calendar.google.com/calendar/appointments/schedules/AcZssZ…?gv=true`).
+À défaut, le simple lien (**Copier le lien**, `https://calendar.app.google/…`) fonctionne aussi pour ouvrir la page.
+
+### 3. Brancher l'adresse sur le site
+
+Ouvrir `assets/js/rendez-vous.js` et coller l'adresse entre les guillemets :
+
+```js
+window.ABEGA_RDV_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ…?gv=true';
+```
+
+Committer et pousser sur `main` : le site se met à jour au prochain déploiement OVH. Ce fichier n'est jamais mis
+en cache par les navigateurs (voir `.htaccess`). Pour retirer la réservation en ligne, remettre `''`.
+
+> Si `style.css` ou `main.js` sont modifiés plus tard, changer le `?v=…` de leurs balises dans les pages HTML pour
+> que les visiteurs récupèrent la nouvelle version (ces fichiers sont mis en cache un mois).
 
 ## Mise en ligne sur OVHcloud — Hébergement Perso + domaine cabinet-abega.fr
 
@@ -108,6 +151,7 @@ Sous Windows sans bash : « Rechercher et remplacer » dans tout le dossier avec
 
 ## Confidentialité et cookies
 
-Le site ne dépose aucun cookie et n'appelle aucun service tiers (polices hébergées localement, pas de statistiques) :
+Le site ne dépose aucun cookie et n'appelle aucun service tiers (polices hébergées localement, pas de statistiques).
+Seul le module de rendez-vous Google Agenda contacte Google, et uniquement après un clic du visiteur, qui vaut accord :
 aucun bandeau de consentement n'est donc nécessaire. Si vous ajoutez un outil de statistiques (Google Analytics…),
 il faudra ajouter un bandeau de consentement et mettre à jour la page Cookies.

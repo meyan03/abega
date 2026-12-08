@@ -28,6 +28,34 @@
   // Année automatique
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  // Prise de rendez-vous en ligne (Google Agenda). L'adresse se règle dans assets/js/rendez-vous.js.
+  // Rien n'est chargé depuis Google tant que le visiteur n'a pas cliqué (pas de cookie tiers sans accord).
+  var rdvUrl = String(window.ABEGA_RDV_URL || '').trim();
+  var rdvOk = /^https:\/\/(calendar\.google\.com|calendar\.app\.google)\//.test(rdvUrl);
+  document.querySelectorAll('[data-rdv-cta]').forEach(function (el) { el.hidden = !rdvOk; });
+  var rdv = document.getElementById('rdv-module');
+  if (rdv) {
+    var q = function (sel) { return rdv.querySelector(sel); };
+    q('[data-rdv-off]').hidden = rdvOk;
+    q('[data-rdv-on]').hidden = !rdvOk;
+    if (rdvOk) {
+      var pageUrl = rdvUrl.replace(/([?&])gv=true(&|$)/, function (m, a, b) { return b ? a : ''; });
+      var frameUrl = /calendar\.google\.com/.test(rdvUrl) && !/[?&]gv=true/.test(rdvUrl)
+        ? rdvUrl + (rdvUrl.indexOf('?') < 0 ? '?' : '&') + 'gv=true' : rdvUrl;
+      q('[data-rdv-link]').href = pageUrl;
+      q('[data-rdv-load]').addEventListener('click', function () {
+        var box = q('[data-rdv-frame]');
+        var iframe = document.createElement('iframe');
+        iframe.src = frameUrl;
+        iframe.title = 'Prise de rendez-vous avec le Cabinet ABEGA (Google Agenda)';
+        box.appendChild(iframe);
+        box.hidden = false;
+        q('[data-rdv-on]').hidden = true;
+        iframe.focus();
+      });
+    }
+  }
+
   // Formulaire de contact : validation côté client puis envoi à contact/envoi.php (PHP, hébergement OVH)
   var form = document.getElementById('contact-form');
   if (form) {
