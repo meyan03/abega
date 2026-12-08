@@ -44,6 +44,13 @@ ErrorDocument 404 /404.html
   Header always set Permissions-Policy "geolocation=(), camera=(), microphone=()"
 </IfModule>
 
+# Réglage de la prise de rendez-vous : jamais mis en cache, pour qu'un changement d'adresse soit visible tout de suite
+<FilesMatch "^rendez-vous\.js$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>
+
 # Ne pas servir les fichiers du dépôt
 <FilesMatch "^(README\.md|changer-domaine\.sh|\.git.*|\.ovhconfig)$">
   Require all denied

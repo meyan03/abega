@@ -170,6 +170,7 @@ p{margin:0 0 1em}
 .prose{max-width:var(--text)}
 .prose p{font-size:17px}
 .prose h2{font-size:28px;margin:56px 0 16px}
+.prose ul{padding-left:22px;margin:0 0 1em}.prose li{font-size:17px;margin-bottom:6px}
 .two-col{display:grid;grid-template-columns:4fr 8fr;gap:72px}
 .aside-nav{position:sticky;top:110px;align-self:start;border-left:1px solid var(--line);padding-left:20px}
 .aside-nav a{display:block;padding:7px 0;font-size:14px;text-decoration:none;color:var(--muted)}
@@ -382,3 +383,20 @@ form .row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 /* Champ anti-spam (honeypot) */
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 button[disabled]{opacity:.6;cursor:wait}
+
+/* Prise de rendez-vous en ligne */
+[hidden]{display:none!important}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+#rendez-vous{scroll-margin-top:72px}
+.rdv-head{max-width:var(--text);margin-bottom:36px}
+.rdv-head h2{font-size:clamp(28px,3vw,38px);margin-bottom:14px}
+.rdv-head p{color:var(--muted);margin:0}
+.rdv-consent,.rdv-off{background:var(--paper);border:1px solid var(--line);border-left:2px solid var(--gold);padding:28px 32px;max-width:860px}
+.rdv-consent p{margin:0 0 20px;font-size:15px}
+.rdv-off{margin:0;font-size:15.5px}
+.rdv-off a{font-weight:600}
+.rdv-frame{background:var(--paper);border:1px solid var(--line)}
+.rdv-frame iframe{display:block;width:100%;height:760px;border:0}
+.rdv .disclaimer{max-width:860px;margin-top:24px}
+.side-card .btn{margin-top:28px;width:100%;justify-content:center}
+@media (max-width:767px){.rdv-consent,.rdv-off{padding:22px 20px}.rdv-frame iframe{height:900px}}

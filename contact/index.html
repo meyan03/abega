@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Contact | Cabinet ABEGA Marseille"><meta property="og:description" content="Coordonnées et formulaire pour soumettre une affaire au Cabinet ABEGA à Marseille."><meta property="og:url" content="https://www.cabinet-abega.fr/contact/"><meta property="og:image" content="https://www.cabinet-abega.fr/assets/og-image.jpg"><meta property="og:locale" content="fr_FR">
 <meta name="theme-color" content="#0B1F3A">
 <link rel="stylesheet" href="../assets/css/fonts.css">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261208">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 
 </head>
@@ -29,6 +29,7 @@
   <nav class="crumbs" aria-label="Fil d’Ariane"><ol><li><a href="../index.html">Accueil</a></li><li aria-current="page">Contact</li></ol></nav>
   <span class="overline on-dark">Cabinet ABEGA</span>
   <h1>Contacter le Cabinet</h1><p class="chapo">Pour soumettre une affaire, merci de transmettre les informations essentielles permettant un premier examen et la vérification d’éventuels conflits d’intérêts.</p>
+  <p class="cta-row" style="margin-top:28px" data-rdv-cta hidden><a class="btn light" href="#rendez-vous">Prendre rendez-vous en ligne</a></p>
 </div></section>
 <section class="section white"><div class="wrap form-grid">
 <form id="contact-form" action="envoi.php" method="post" novalidate>
@@ -55,7 +56,20 @@
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>39 rue Paradis<br>13001 Marseille — France</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span><a href="tel:+33491813545">04 91 81 35 45</a> <small style="opacity:.7">(secrétariat)</small><br><a href="tel:+33682823236">06 82 82 32 36</a> <small style="opacity:.7">(ligne directe)</small></span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg><a href="mailto:pa@wanadoo.fr">pa@wanadoo.fr</a></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Du lundi au vendredi<br>9h–12h30 · 14h–18h30</span></li></ul></aside>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Du lundi au vendredi<br>9h–12h30 · 14h–18h30</span></li></ul><a class="btn solid-light" href="#rendez-vous" data-rdv-cta hidden>Prendre rendez-vous en ligne</a></aside>
+</div></section>
+<section class="section sand" id="rendez-vous"><div class="wrap">
+<div class="rdv-head"><span class="overline">Rendez-vous</span><h2>Prendre rendez-vous en ligne</h2>
+<p>Choisissez directement un créneau disponible dans l’agenda de Maître Prosper ABEGA. Vous recevrez une confirmation par e-mail.</p></div>
+<div class="rdv" id="rdv-module">
+  <div class="rdv-consent" data-rdv-on hidden>
+    <p>Le calendrier de réservation est fourni par <strong>Google Agenda</strong>. Il n’est chargé qu’à votre demande : en cliquant sur « Afficher les créneaux », vous acceptez que Google reçoive des données de connexion et puisse déposer des cookies sur votre terminal. <a href="../cookies/index.html">En savoir plus</a></p>
+    <div class="cta-row"><button class="btn" type="button" data-rdv-load>Afficher les créneaux <svg class="arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button><a class="btn outline" href="#rendez-vous" data-rdv-link target="_blank" rel="noopener">Ouvrir dans Google Agenda <span aria-hidden="true">↗</span></a></div>
+  </div>
+  <div class="rdv-frame" data-rdv-frame hidden></div>
+  <p class="rdv-off" data-rdv-off>La prise de rendez-vous en ligne sera prochainement disponible. Pour convenir d’un rendez-vous, appelez le secrétariat au <a href="tel:+33491813545">04 91 81 35 45</a> ou utilisez le <a href="#contact-form">formulaire</a> ci-dessus.</p>
+  <p class="disclaimer">La réservation d’un créneau ne crée pas, à elle seule, une relation avocat-client et ne vaut pas acceptation du dossier. Le Cabinet peut être amené à annuler un rendez-vous, notamment en cas de conflit d’intérêts.</p>
+</div>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
@@ -76,6 +90,7 @@
     <nav aria-label="Informations légales"><a href="../mentions-legales/index.html">Mentions légales</a><a href="../confidentialite/index.html">Confidentialité</a><a href="../cookies/index.html">Cookies</a><a href="../plan-du-site/index.html">Plan du site</a></nav>
   </div>
 </div></footer>
-<script src="../assets/js/main.js"></script>
+<script src="../assets/js/rendez-vous.js"></script>
+<script src="../assets/js/main.js?v=20261208"></script>
 </body>
 </html>
